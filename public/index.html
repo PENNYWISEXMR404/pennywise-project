@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENNYWISE PROJECT</title>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 20px; }
+        .card { background: #1e293b; border-radius: 16px; padding: 24px; max-width: 400px; margin: 20px auto; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+        .badge { display: inline-block; padding: 6px 14px; border-radius: 20px; background: #2563eb; font-weight: bold; margin-top: 10px; }
+        img { margin-top: 20px; border-radius: 12px; max-width: 240px; background: white; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🎈 PENNYWISE PROJECT</h2>
+        <p>Panel Kontrol Aplikasi Android</p>
+        <div id="status" class="badge">Memuat status...</div>
+        <div id="qr-container"></div>
+    </div>
+    <script>
+        async function fetchStatus() {
+            try {
+                const res = await fetch('http://localhost:3000/api/status');
+                const data = await res.json();
+                document.getElementById('status').innerText = data.status;
+                const qrDiv = document.getElementById('qr-container');
+                if (data.qr) {
+                    qrDiv.innerHTML = `<p>Scan QR ini di WhatsApp:</p><img src="${data.qr}" />`;
+                } else {
+                    qrDiv.innerHTML = '';
+                }
+            } catch (e) {
+                document.getElementById('status').innerText = 'Server Termux Belum Aktif (Jalankan node index.js)';
+            }
+        }
+        setInterval(fetchStatus, 3000);
+        fetchStatus();
+    </script>
+</body>
+</html>

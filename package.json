@@ -1,0 +1,17 @@
+{
+  "name": "pennywise-project",
+  "version": "1.0.0",
+  "description": "PENNYWISE PROJECT - WhatsApp Bot Gemini AI & Android APK Builder",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@google/genai": "^0.1.1",
+    "@whiskeysockets/baileys": "^6.7.8",
+    "express": "^4.19.2",
+    "pino": "^9.3.2",
+    "qrcode": "^1.5.4",
+    "dotenv": "^16.4.5"
+  }
+}
